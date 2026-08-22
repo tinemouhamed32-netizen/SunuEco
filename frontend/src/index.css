@@ -1,26 +1,41 @@
 @import 'tailwindcss';
 
 :root {
-  color: #0f172a;
-  background-color: #f8fafc;
-  font-family: 'Inter', 'Segoe UI', sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+ --sunu-text: #0f172a;
+ --sunu-bg-start: #f8fafc;
+ --sunu-bg-end: #ecfdf5;
+ color: var(--sunu-text);
+ background-color: var(--sunu-bg-start);
+ font-family: 'Inter', 'Segoe UI', sans-serif;
+ line-height: 1.5;
+ font-weight: 400;
+ font-synthesis: none;
+ text-rendering: optimizeLegibility;
+ -webkit-font-smoothing: antialiased;
+ -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark {
+ --sunu-text: #f8fafc;
+ --sunu-bg-start: #0f172a;
+ --sunu-bg-end: #071024;
 }
 
 html {
-  scroll-behavior: smooth;
+ scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: linear-gradient(180deg, #f8fafc 0%, #ecfdf5 100%);
+ margin: 0;
+ min-width: 320px;
+ min-height: 100vh;
+ background: linear-gradient(180deg, var(--sunu-bg-start) 0%, var(--sunu-bg-end) 100%);
+ color: var(--sunu-text);
+}
+
+/* Ensure default text components follow the theme variable (override Tailwind where necessary) */
+body, h1, h2, h3, h4, h5, h6, p, a, li, span, button {
+ color: var(--sunu-text) !important;
 }
 
 * {

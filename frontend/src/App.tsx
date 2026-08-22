@@ -24,7 +24,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-100 text-slate-900">
+      <div className="min-h-screen text-slate-900 dark:text-slate-50">
         <Routes>
           <Route path="/" element={user ? <Navigate to={roleRoute} replace /> : <LoginPage onLogin={handleLogin} />} />
           <Route path="/citizen" element={user?.role === 'citizen' ? <CitizenDashboard user={user} /> : <Navigate to={roleRoute} replace />} />
